@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fandid Fox - TradingView Real Chart</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a0a;color:#fff;font-family:system-ui;padding:12px}
+  .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700}
+  button.active{background:#ff7a00;border-color:#ff7a00;color:#000}
+  .note{background:#131313;border:1px solid #ff7a00;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px;line-height:1.7}
+  .note b{color:#ff7a00}
+  #tv{height:72vh;border-radius:12px;overflow:hidden}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+  <h2 style="margin-bottom:8px">🦊 Fandid Fox - تشارت حقيقي من TradingView</h2>
+  <div class="note">
+    <b>هذا التشارت حقيقي 100% - من TradingView نفسه.</b><br>
+    مو محاكاة، مو اسعار وهمية. نفس الاسعار والمناطق اللي تشوفها ببرنامج TradingView.<br>
+    الذهب هنا رح يطلع <b>3,794</b> مثل صورتك، مو 2,652 الوهمي. البيتكوين رح يطلع سعره الحقيقي الحالي.<br>
+    اختر الزوج من الازرار، والتشارت يتبدل فورا، مع 5000+ شمعة تاريخية وفريمات من 1m لحد 1D.
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="tv"></div>
+
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <script>
+    const pairs = [
+      { label: 'ذهب XAUUSD', symbol: 'OANDA:XAUUSD' },
+      { label: 'فضة XAGUSD', symbol: 'OANDA:XAGUSD' },
+      { label: 'بيتكوين BTCUSD', symbol: 'BINANCE:BTCUSDT' },
+      { label: 'اثيريوم ETHUSD', symbol: 'BINANCE:ETHUSDT' },
+      { label: 'يورو EURUSD', symbol: 'OANDA:EURUSD' },
+      { label: 'باوند GBPUSD', symbol: 'OANDA:GBPUSD' },
+      { label: 'دولار/ين USDJPY', symbol: 'OANDA:USDJPY' },
+      { label: 'نفط WTI', symbol: 'TVC:USOIL' },
+      { label: 'US30', symbol: 'TVC:DJI' },
+      { label: 'US500', symbol: 'OANDA:SPX500USD' },
+    ];
+    const tabsEl = document.getElementById('tabs');
+    let widget = null;
+    function load(symbol){
+      document.getElementById('tv').innerHTML = '';
+      widget = new TradingView.widget({
+        autosize: true,
+        symbol: symbol,
+        interval: '60',
+        timezone: 'Asia/Baghdad',
+        theme: 'dark',
+        style: '1',
+        locale: 'ar',
+        toolbar_bg: '#0a0a0a',
+        enable_publishing: false,
+        hide_top_toolbar: false,
+        hide_legend: false,
+        save_image: false,
+        container_id: 'tv',
+        // هذا يجيب تاريخ طويل - TradingView يجيب اكثر من 5000 شمعة تلقائيا حسب الفريم
+        studies: ['Volume@tv-basicstudies'],
+        // مناطق الدعم والمقاومة تظهر من ادوات الرسم - المستخدم يرسمها او يستخدم المؤشرات
+      });
+    }
+    pairs.forEach((p,i)=>{
+      const b=document.createElement('button');
+      b.textContent=p.label;
+      if(i===0) b.classList.add('active');
+      b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); load(p.symbol); };
+      tabsEl.appendChild(b);
+    });
+    load(pairs[0].symbol);
+  </script>
+
+  <!--
+    كيف تربطه بـ Fandid Fox ؟
+    1. ارفع هذا الملف على Vercel مع باقي الموقع
+    2. او انسخ كود الـ script داخل صفحة التداول في منصتك
+    3. لا تحتاج API Key - Widget مجاني من TradingView
+
+    ملاحظة: اذا تريد فريم 1m و 5000 شمعة، اختر Interval = 1 من اعلى التشارت،
+    TradingView رح يحمل التاريخ كاملا تلقائيا، وانت تقدر ترجع بالزمن وتشوف كل الشموع.
+  -->
+</body>
+</html>
